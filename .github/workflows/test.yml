@@ -10,7 +10,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
       - name: Install dependencies
         run: |
           pip install poetry
@@ -18,3 +18,6 @@ jobs:
       - name: pre-commit checks
         run: |
           poetry run pre-commit run -a
+      - name: pytest
+        run: |
+          poetry run pytest

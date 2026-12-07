@@ -8,6 +8,7 @@ packages = [{include = "sm_db_gen", from = "src"}]
 
 [tool.poetry.scripts]
 sm-db-gen = "sm_db_gen.gen:main"
+sm-db-merge = "sm_db_gen.merge:main"
 
 [tool.poetry.dependencies]
 python = "^3.13"
@@ -22,6 +23,7 @@ isort = "^5.13.2"
 bandit = "^1.7.10"
 pre-commit = "^4.0.0"
 pre-commit-hooks = "^5.0.0"
+pytest = "^9.2.0"
 
 [build-system]
 requires = ["poetry-core"]
@@ -29,3 +31,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.black]
 line-length = 120
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
