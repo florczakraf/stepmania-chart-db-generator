@@ -105,8 +105,12 @@ $ cat "db_v2/packs/Yhono Originals.json"
 ## Usage
 ```
 $ poetry install
+
 $ poetry run sm-db-gen --help
 $ poetry run sm-db-gen --workers 12 --db /output/db_v2 /path/to/Songs/ /path/to/other/Songs
+
+# To merge one database into another (source will be absorbed into target):
+$ poetry run sm-db-merge --from /path/to/source_db --to /path/to/target_db
 ```
 
 The above command will look for all `.sm` and `.ssc` files in the provided

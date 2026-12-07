@@ -157,14 +157,17 @@ class InMemStorage(StorageV2):
         self._touched_charts.update(diffs)
 
         for chart in charts:
-            chart.diffs = diffs
+            chart.diffs = set(getattr(chart, "diffs", ())) | diffs
             hash = chart.hash
-            pack_name = chart.pack_name
-            self._touched_packs.add(pack_name)
-            self._packs[pack_name].add(hash)
+            packs = set(chart.packs) | {chart.pack_name}
+            chart.packs = packs
+            self._touched_packs.update(packs)
+
+            for pack_name in packs:
+                self._packs[pack_name].add(hash)
 
             if hash in self._charts:
-                self._charts[hash].packs.add(pack_name)
+                self._charts[hash].packs.update(packs)
                 self._charts[hash].diffs.update(diffs)
             else:
                 self._charts[hash] = chart
@@ -282,13 +285,16 @@ class LazyStorage(StorageV2):
         diffs = {c.hash for c in charts}
 
         for chart in charts:
-            chart.diffs = diffs
+            chart.diffs = set(getattr(chart, "diffs", ())) | diffs
             hash = chart.hash
-            pack_name = chart.pack_name
-            self._packs[pack_name].add(hash)
+            packs = set(chart.packs) | {chart.pack_name}
+            chart.packs = packs
+
+            for pack_name in packs:
+                self._packs[pack_name].add(hash)
 
             if hash in self._charts:
-                self._charts[hash].packs.add(pack_name)
+                self._charts[hash].packs.update(packs)
                 self._charts[hash].diffs.update(diffs)
             else:
                 self._charts[hash] = chart
