@@ -143,7 +143,7 @@ def _get_parser():
         "--workers",
         "-j",
         type=int,
-        default=len(os.sched_getaffinity(0)),
+        default=os.process_cpu_count(),
         help="Number of workers to use to parallelize the workload",
     )
     parser.add_argument("--db", type=Path, default=Path("db_v2"), help="Path to the output db directory")

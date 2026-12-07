@@ -10,7 +10,7 @@ packages = [{include = "sm_db_gen", from = "src"}]
 sm-db-gen = "sm_db_gen.gen:main"
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = "^3.13"
 simfile = "^2.1.1"
 tqdm = "^4.66.4"
 

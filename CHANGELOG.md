@@ -1,7 +1,8 @@
 # Changelog
 
 ## [Unreleased](https://github.com/florczakraf/stepmania-chart-db-generator/compare/v2.2.0...HEAD)
-
+- Replaced `os.sched_getaffinity` with `os.process_cpu_count`
+- Bumped minimum Python to 3.13
 
 ## [v2.2.0] 2026-08-17
 
